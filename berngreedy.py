@@ -26,7 +26,7 @@ class BernGreedy:
             # take action & update distribution
             true_arm_prob = TRUE_PROBABILITY[max_idx]
             cur_arm_prob = np.random.rand()
-            if true_arm_prob <= cur_arm_prob:
+            if true_arm_prob > cur_arm_prob:
                 self.alphas[max_idx] += 1
             else:
                 self.betas[max_idx] += 1
